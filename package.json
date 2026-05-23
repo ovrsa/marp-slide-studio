@@ -1,0 +1,9 @@
+{
+  "name": "marp-slide-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Context-driven Marp slide generation with Claude Code",
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
+}

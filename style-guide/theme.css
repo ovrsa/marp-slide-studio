@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* ============================================================
+   BASE
+   ============================================================ */
+section {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #111827;
+  background: #FAFAFA;
+  padding: 64px 88px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 3px solid #5e6ad2;
+}
+
+h1 { font-size: 40px; font-weight: 700; color: #111827; margin-bottom: 0.2em; }
+h2 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #111827;
+  border-left: 4px solid #5e6ad2;
+  padding-left: 16px;
+  margin-bottom: 0.8em;
+}
+strong { color: #111827; font-weight: 700; }
+a { color: #5e6ad2; text-decoration: none; }
+.accent { color: #5e6ad2; font-weight: 600; }
+
+ul { line-height: 2; margin-top: 0.4em; }
+li::marker { color: #6b7280; }
+ol li::marker { color: #5e6ad2; font-weight: 600; }
+
+code {
+  background: #f3f4f6;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+blockquote {
+  background: #FFFFFF;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1em 1.5em;
+  color: #111827;
+  margin-top: 1.2em;
+}
+
+/* テーブル */
+table { width: 100%; border-collapse: collapse; font-size: 20px; }
+table th { background: #f3f4f6; font-weight: 600; padding: 12px 16px; border-bottom: 2px solid #e5e7eb; text-align: left; }
+table td { padding: 12px 16px; border-bottom: 1px solid #e5e7eb; }
+table tr:last-child td { border-bottom: none; }
+table th:first-child, table td:first-child { white-space: nowrap; }
+
+/* 補足テキスト */
+small, .caption { color: #6b7280; font-size: 16px; }
+
+/* 画像プレースホルダー */
+.img-placeholder {
+  background: #f3f4f6;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #6b7280;
+  font-size: 16px;
+  gap: 6px;
+}
+
+/* ============================================================
+   LAYOUT: title
+   ============================================================ */
+section.title {
+  border-top: none;
+  align-items: center;
+  text-align: center;
+}
+section.title h1 { font-size: 46px; line-height: 1.3; border-left: none; padding-left: 0; }
+section.title p { color: #6b7280; font-size: 20px; margin-top: 0.6em; }
+
+/* ============================================================
+   LAYOUT: two-column
+   ============================================================ */
+section.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  align-content: center;
+}
+section.two-column h2 { grid-column: 1 / -1; }
+section.two-column blockquote { font-size: 19px; }
+
+/* ============================================================
+   LAYOUT: closing
+   ============================================================ */
+section.closing {
+  border-top: none;
+  align-items: center;
+  text-align: center;
+}
+section.closing h2 { border-left: none; padding-left: 0; }
+section.closing > p { color: #6b7280; font-size: 18px; margin-top: 24px; }
+
+/* closing CTA ボックス（アクセント色背景） */
+section.closing .cta {
+  background: #5e6ad2;
+  color: #fff;
+  border-radius: 20px;
+  padding: 40px 60px;
+  margin-top: 32px;
+}
+section.closing .cta p { color: #fff; font-size: 22px; line-height: 2; margin: 0; }
+section.closing .cta strong { color: #fff; }
+
+/* ============================================================
+   COMPONENT: ワークフロー図
+   使い方:
+     <div class="workflow">
+       <div class="wf-box">
+         <div class="wf-num">1</div>
+         <div class="wf-label">ラベル</div>
+         <div class="wf-sub">サブテキスト</div>
+       </div>
+       <div class="wf-arrow">→</div>
+       <div class="wf-box">...</div>
+     </div>
+   ============================================================ */
+.workflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 48px;
+}
+.wf-box {
+  background: #FFFFFF;
+  border: 2px solid #5e6ad2;
+  border-radius: 20px;
+  padding: 36px 44px;
+  text-align: center;
+  min-width: 200px;
+}
+.wf-num { font-size: 48px; font-weight: 700; color: #5e6ad2; line-height: 1; }
+.wf-label { font-size: 21px; font-weight: 600; color: #111827; margin-top: 10px; line-height: 1.4; }
+.wf-sub { font-size: 16px; color: #6b7280; margin-top: 6px; }
+.wf-arrow { font-size: 44px; color: #5e6ad2; font-weight: 300; flex-shrink: 0; }
+
+/* ============================================================
+   COMPONENT: チャット吹き出し
+   使い方:
+     <div class="chat">
+       <div class="chat-row right">
+         <div class="chat-name">User</div>
+         <div class="bubble-user">メッセージ</div>
+       </div>
+       <div class="chat-row left">
+         <div class="chat-name">Assistant</div>
+         <div class="bubble-bot">返答</div>
+       </div>
+     </div>
+   ============================================================ */
+.chat { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+.chat-row { display: flex; flex-direction: column; }
+.chat-row.right { align-items: flex-end; }
+.chat-row.left { align-items: flex-start; }
+.chat-name { font-size: 14px; font-weight: 600; color: #6b7280; margin-bottom: 6px; }
+.bubble-user {
+  background: #5e6ad2;
+  color: #fff;
+  border-radius: 18px 18px 4px 18px;
+  padding: 14px 20px;
+  font-size: 20px;
+  max-width: 72%;
+  line-height: 1.5;
+}
+.bubble-bot {
+  background: #FFFFFF;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+  border-radius: 18px 18px 18px 4px;
+  padding: 14px 20px;
+  font-size: 20px;
+  max-width: 72%;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   COMPONENT: カードグリッド
+   使い方:
+     <div class="card-grid">
+       <div class="card">
+         <div class="card-title">タイトル</div>
+         <div class="card-body">説明テキスト</div>
+       </div>
+     </div>
+   ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 32px;
+}
+.card {
+  background: #FFFFFF;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px 28px;
+}
+.card-title { font-size: 19px; font-weight: 600; color: #111827; margin-bottom: 6px; }
+.card-body { font-size: 17px; color: #6b7280; line-height: 1.5; }
+
+/* ============================================================
+   COMPONENT: Before/After 比較
+   使い方:
+     <div class="before-after">
+       <div class="ba-box before">
+         <div class="ba-label">BEFORE</div>
+         テキスト
+       </div>
+       <div class="ba-box after">
+         <div class="ba-label">AFTER</div>
+         テキスト
+       </div>
+     </div>
+   ============================================================ */
+.before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 1em; }
+.ba-box { border-radius: 12px; padding: 1.2em 1.5em; font-size: 20px; line-height: 1.7; }
+.ba-box.before { background: #fff7f7; border: 1px solid #fecaca; }
+.ba-box.after { background: #f0f9ff; border: 1px solid #bae6fd; }
+.ba-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+.ba-box.before .ba-label { background: #dc2626; color: #fff; }
+.ba-box.after .ba-label { background: #5e6ad2; color: #fff; }

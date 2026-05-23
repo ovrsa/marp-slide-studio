@@ -1,0 +1,33 @@
+# Marp Slide Studio — プロジェクト固有設定
+#
+# slide-generator がスライド生成時にこのファイルを読み、
+# 表紙フッターと closing CTA、既定トーンを差し替える。
+
+speaker:
+  # 表紙フッターと PDF メタデータに使う
+  name: "Your Name"
+  role: ""   # 任意（例: "Engineering Lead", "Product Manager"）
+
+# 表紙下部のフッターテンプレ。利用可能変数: {name} {role} {date}
+# 例: "{role} {name} | {date}"  /  "{name} | {date}"
+title_footer: "{name} | {date}"
+
+# closing スライド（最終ページ）の CTA 内容
+# headline: 太字で出る見出し
+# body: 説明文（複数行可）
+# contact: 連絡先・次のアクション（任意、省略可）
+closing:
+  headline: "ご質問・ご相談はお気軽に"
+  body: |
+    内容についての質問や次のアクションのご相談、
+    いつでも歓迎します。
+  contact: ""   # 例: "Slack #channel-name" / "your-email@example.com"
+
+# 既定トーン（コンテキストブリーフで上書き可）
+# 選択肢: casual / neutral / formal / academic
+default_tone: "neutral"
+
+# 既定の対象スライド枚数レンジ（コンテキストの想定時間で調整）
+default_slide_range:
+  min: 5
+  max: 12
